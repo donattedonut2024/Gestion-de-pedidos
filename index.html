@@ -3,161 +3,155 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Gestión Creativa V14</title>
+    <title>Gestión Creativa V24 (Excel Fixed)</title>
     
     <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
     
     <style>
-        /* --- CONFIGURACIÓN BASE --- */
         :root { 
-            --primary: #8e24aa; 
-            --bg: #f3e5f5; 
-            --text: #4a148c; 
-            --col-todo: #f8bbd0;
-            --col-doing: #d1c4e9;
-            --col-done: #c8e6c9;
-            --radius: 15px;
+            /* Paleta V21/V14 (Diseño Clásico Pastel) */
+            --bg-body: #f3e5f5;
+            
+            /* Botones Superiores */
+            --btn-new: #8e24aa;
+            --btn-cat: #7986cb;
+            --btn-rep: #00897b;
+
+            /* Columnas Pastel */
+            --col-todo-bg: #f8bbd0;
+            --col-doing-bg: #d1c4e9;
+            --col-done-bg: #c8e6c9;
+
+            --col-todo-border: #f06292;
+            --col-doing-border: #9575cd;
+            --col-done-border: #4caf50;
+
+            --text-main: #4a148c;
         }
 
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        * { box-sizing: border-box; }
 
         body { 
             font-family: 'Nunito', sans-serif; 
-            background: var(--bg); 
-            margin: 0; 
-            padding: 10px; /* Menos padding en general */
-            color: var(--text); 
-            font-size: 14px; /* Base un poco más chica para móvil */
+            background: var(--bg-body); 
+            margin: 0; padding: 10px; 
+            color: var(--text-main); 
+            font-size: 14px;
         }
         
-        h1 { text-align: center; color: var(--primary); font-size: 1.8em; margin: 10px 0 20px 0; font-weight: 800; }
-
-        /* --- MENÚ SUPERIOR RESPONSIVE --- */
-        .top-bar { 
-            display: flex; 
-            flex-wrap: wrap; 
-            gap: 10px; 
-            justify-content: center; 
-            margin-bottom: 20px; 
+        h1 { 
+            text-align: center; color: var(--btn-new); 
+            font-weight: 800; font-size: 1.8em; margin: 10px 0 20px 0;
+            display: flex; justify-content: center; align-items: center; gap: 8px;
         }
 
+        /* --- BOTONES --- */
+        .top-bar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 20px; }
+        
         .btn { 
-            padding: 10px 15px; border: none; border-radius: 50px; cursor: pointer; font-weight: 700; 
-            color: white; font-family: inherit; font-size: 0.9em; box-shadow: 0 3px 6px rgba(0,0,0,0.1);
-            flex: 1 1 auto; /* Botones flexibles */
-            text-align: center; justify-content: center; display: flex; align-items: center; gap: 5px;
-            min-width: 120px;
+            padding: 8px 20px; border: none; border-radius: 50px; cursor: pointer; 
+            font-weight: 700; color: white; font-family: inherit; font-size: 0.95rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15); transition: transform 0.1s;
+            display: flex; align-items: center; gap: 6px; justify-content: center;
+            min-width: 130px;
         }
-        .btn:active { transform: scale(0.98); }
-        .btn-primary { background: var(--primary); }
-        .btn-cat { background: #7e57c2; }
-        .btn-report { background: #00897b; }
+        .btn:active { transform: translateY(2px); }
+        .btn-primary { background: var(--btn-new); }
+        .btn-cat { background: var(--btn-cat); }
+        .btn-report { background: var(--btn-rep); }
+        .btn-excel { background: #2e7d32; }
 
-        /* --- TABLERO RESPONSIVE --- */
-        .board { 
-            display: flex; 
-            flex-direction: row; /* Por defecto fila (Desktop) */
-            gap: 15px; 
-            align-items: flex-start;
-            padding-bottom: 40px;
-        }
-
+        /* --- TABLERO --- */
+        .board { display: flex; gap: 15px; overflow-x: auto; padding-bottom: 30px; min-height: 75vh; align-items: flex-start; }
+        
         .column { 
-            flex: 1; 
-            background: rgba(255,255,255,0.6); 
-            border-radius: var(--radius); 
+            flex: 1; min-width: 300px; 
+            border-radius: 12px; 
             padding: 10px; 
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
-            min-width: 0; /* Evita desbordes flex */
+            background: rgba(255,255,255,0.5);
         }
 
-        /* Colores de encabezados */
         .col-header { 
-            padding: 8px; border-radius: 10px; text-align: center; font-weight: 800; color: #444; margin-bottom: 10px; text-transform: uppercase; font-size: 0.9em; letter-spacing: 1px;
+            text-align: center; font-weight: 800; font-size: 0.95em; margin-bottom: 10px; 
+            padding: 10px; border-radius: 8px; letter-spacing: 0.5px; text-transform: uppercase;
+            color: #444; display: flex; align-items: center; justify-content: center; gap: 5px;
         }
-        #col-pendiente .col-header { background: var(--col-todo); color: #880e4f; }
-        #col-proceso .col-header { background: var(--col-doing); color: #4527a0; }
-        #col-listo .col-header { background: var(--col-done); color: #2e7d32; }
-
-        .task-list { min-height: 50px; }
+        
+        #col-pendiente .col-header { background: var(--col-todo-bg); border: 1px solid var(--col-todo-border); color: #880e4f; }
+        #col-proceso .col-header { background: var(--col-doing-bg); border: 1px solid var(--col-doing-border); color: #4527a0; }
+        #col-listo .col-header { background: var(--col-done-bg); border: 1px solid var(--col-done-border); color: #1b5e20; }
+        
+        .task-list { min-height: 100px; }
 
         /* --- TARJETAS --- */
         .card { 
-            background: white; border-radius: 12px; padding: 12px; margin-bottom: 10px; 
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05); position: relative; border-left: 5px solid #ccc;
+            background: white; border-radius: 10px; padding: 12px; margin-bottom: 10px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05); border-left: 5px solid #ddd;
+            cursor: grab;
         }
-        
-        .urg-ok { border-left-color: #43a047; } 
-        .urg-soon { border-left-color: #fb8c00; } 
-        .urg-late { border-left-color: #e53935; }
+        .urg-ok { border-left-color: #4caf50; } 
+        .urg-soon { border-left-color: #ff9800; } 
+        .urg-late { border-left-color: #f44336; }
 
-        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
         .client-name { font-weight: 800; font-size: 1.1em; color: #333; }
-        .price-tag { background: var(--primary); color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; font-weight: bold; }
-
-        .badges-row { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
-        .badge { font-size: 0.75em; padding: 3px 6px; border-radius: 4px; font-weight: bold; color: white; }
-        .bg-time-ok { background: #43a047; } .bg-time-warn { background: #fb8c00; } .bg-time-late { background: #e53935; } .bg-deposit { background: #7e57c2; }
-
-        .card-items { font-size: 0.9em; color: #555; margin-bottom: 8px; border-top: 1px dashed #eee; padding-top: 5px; }
+        .price-tag { background: #8e24aa; color: white; padding: 3px 10px; border-radius: 15px; font-weight: 700; font-size: 0.9em; }
         
-        .card-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding-top: 5px; border-top: 1px solid #f0f0f0; }
-        .btn-icon { background: none; border: none; font-size: 1.2em; padding: 5px; cursor: pointer; }
-        .btn-deliver { background: #00897b; color: white; border: none; padding: 5px 12px; border-radius: 20px; font-size: 0.8em; font-weight: bold; }
+        .badges-row { margin: 6px 0; display: flex; gap: 5px; flex-wrap: wrap; }
+        .badge { font-size: 0.75em; padding: 2px 8px; border-radius: 4px; font-weight: bold; color: white; }
+        .bg-ok { background: #4caf50; } .bg-warn { background: #ff9800; } .bg-late { background: #f44336; }
+        .bg-dep { background: #7e57c2; } 
+        .bg-paid { background: #2e7d32; }
+        
+        .card-items { font-size: 0.9em; color: #666; margin-bottom: 8px; border-top: 1px dashed #eee; padding-top: 6px; }
+        .card-notes { background: #fff8e1; padding: 5px; border-radius: 5px; font-size: 0.85em; font-style: italic; color: #f57f17; margin-bottom: 8px; }
+
+        .card-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+        .btn-icon { background: none; border: none; font-size: 1.2em; cursor: pointer; padding: 4px; color: #555; }
+        .btn-entregar { background: #00897b; color: white; border: none; padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 0.85em; cursor: pointer; }
 
         /* --- MODALES --- */
-        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 2000; justify-content: center; align-items: center; }
-        .modal-content { 
-            background: white; padding: 20px; border-radius: 20px; width: 95%; max-width: 600px; 
-            max-height: 90vh; overflow-y: auto; position: relative; animation: slideUp 0.3s ease;
-        }
-        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; justify-content: center; align-items: center; backdrop-filter: blur(2px); }
+        .modal-content { background: white; padding: 20px; border-radius: 15px; width: 95%; max-width: 850px; max-height: 95vh; overflow-y: auto; position: relative; }
+        .close-modal { position: absolute; top: 10px; right: 10px; font-size: 1.5em; cursor: pointer; color: #999; background: none; border: none; }
 
-        .close-modal { 
-            position: absolute; top: 10px; right: 15px; font-size: 24px; color: var(--primary); 
-            background: #f3e5f5; border-radius: 50%; width: 35px; height: 35px; border: none; font-weight: bold;
-            display: flex; align-items: center; justify-content: center; cursor: pointer;
-        }
+        label { font-weight: 700; color: var(--btn-new); margin-bottom: 4px; display: block; font-size: 0.9em; }
+        input, select, textarea { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; font-size: 0.95em; background: #fafafa; }
+        input:focus { border-color: var(--btn-new); outline: none; background: #fff; }
 
-        /* FORMULARIOS */
-        input, select, textarea { 
-            width: 100%; padding: 12px; margin-bottom: 10px; border: 1px solid #e1bee7; 
-            border-radius: 10px; background: #fafafa; font-family: inherit; font-size: 16px; /* Evita zoom en iPhone */
-        }
-        input:focus { border-color: var(--primary); outline: none; background: white; }
+        .sena-container { background: #e8eaf6; padding: 10px; border-radius: 8px; margin-bottom: 15px; border: 1px solid #c5cae9; }
 
-        /* TICKET PREVIEW */
-        .ticket-preview { border: 2px dashed #ce93d8; padding: 15px; border-radius: 10px; margin-bottom: 15px; font-size: 0.9em; }
+        /* CATÁLOGO PRO */
+        .cat-search-bar { width: 100%; padding: 12px; border: 2px solid #9fa8da; border-radius: 50px; margin-bottom: 15px; font-family: inherit; background: white; }
+        .cat-item-card { background: white; border-left: 5px solid #7986cb; padding: 12px; margin-bottom: 10px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .cat-top { display: flex; justify-content: space-between; }
+        .cat-title { font-weight: 800; color: #3949ab; }
+        .cat-price { color: #8e24aa; font-weight: bold; background: #f3e5f5; padding: 2px 8px; border-radius: 10px; }
+        .cat-tag { background: #e8eaf6; color: #3f51b5; padding: 2px 6px; border-radius: 4px; font-size: 0.75em; text-transform: uppercase; margin-left: 5px; }
+        .cat-desc-view { font-size: 0.9em; color: #666; font-style: italic; margin-top: 5px; white-space: pre-wrap; }
+        .cat-actions-row { display: flex; justify-content: flex-end; gap: 10px; margin-top: 5px; }
 
-        /* TABLAS RESPONSIVE */
-        .report-wrapper { overflow-x: auto; }
-        .report-table { width: 100%; border-collapse: collapse; min-width: 500px; } /* Scroll si es muy chica */
-        .report-table th, .report-table td { padding: 8px; border-bottom: 1px solid #eee; text-align: left; }
-        .report-table th { background: var(--primary); color: white; }
+        /* DASHBOARD */
+        .dashboard-header { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 20px; background: #fce4ec; padding: 15px; border-radius: 12px; border: 1px solid #f8bbd0; }
+        .stat-box { background: white; padding: 10px; border-radius: 10px; text-align: center; border: 1px solid #eee; }
+        .stat-box h4 { margin: 0 0 5px 0; font-size: 0.8em; color: #666; text-transform: uppercase; }
+        .stat-box .num { font-size: 1.4em; font-weight: 800; color: #333; }
+        .stat-box.ganancia .num { color: #2e7d32; } .stat-box.pendiente .num { color: #f57c00; }
 
-        /* --- MEDIA QUERIES (MAGIA RESPONSIVE) --- */
-        @media (max-width: 768px) {
-            h1 { font-size: 1.5em; }
-            
-            /* El tablero se pone vertical en celular */
-            .board { 
-                flex-direction: column; 
-                gap: 20px;
-            }
-            .column { width: 100%; }
-            
-            /* Botones más grandes para el dedo */
-            .btn { padding: 12px; font-size: 1em; }
-            
-            /* Modales ocupan más pantalla */
-            .modal-content { width: 98%; padding: 15px; max-height: 95vh; }
-            
-            /* Ajuste de formulario en una línea */
-            .flex-mobile { flex-direction: column; gap: 0 !important; }
-            .flex-mobile > * { width: 100%; }
-        }
+        /* TABLA */
+        .table-container { overflow-x: auto; border: 1px solid #eee; border-radius: 8px; }
+        .report-table { width: 100%; border-collapse: collapse; min-width: 600px; }
+        .report-table th { background: var(--btn-new); color: white; padding: 10px; text-align: left; font-size: 0.9em; }
+        .report-table td { padding: 8px 10px; border-bottom: 1px solid #eee; color: #444; font-size: 0.9em; }
+        
+        /* TICKET */
+        .ticket-preview { border: 2px dashed #9575cd; padding: 20px; border-radius: 10px; background: white; margin-bottom: 15px; }
+        .ticket-row { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 0.95em; }
+        .ticket-total { font-size: 1.3em; font-weight: 800; text-align: right; color: var(--btn-new); margin-top: 10px; border-top: 1px solid #ddd; padding-top: 10px; }
+
+        @media (max-width: 768px) { .board { flex-direction: column; } .column { width: 100%; margin-bottom: 15px; } }
     </style>
 </head>
 <body>
@@ -167,7 +161,7 @@
     <div class="top-bar">
         <button class="btn btn-primary" onclick="abrirModalEditar(null)">➕ Nuevo Pedido</button>
         <button class="btn btn-cat" onclick="abrirModalCatalogo()">📚 Catálogo</button>
-        <button class="btn btn-report" onclick="abrirReporte()">📊 Reportes</button>
+        <button class="btn btn-report" onclick="abrirReporte()">📊 Historial & Caja</button>
     </div>
 
     <div class="board">
@@ -186,77 +180,123 @@
     </div>
 
     <div id="modal-editar" class="modal-overlay">
-        <div class="modal-content">
+        <div class="modal-content" style="max-width:500px">
             <button class="close-modal" onclick="cerrarModal('modal-editar')">✕</button>
-            <h2 id="titulo-modal">Pedido</h2>
+            <h2 style="color:var(--btn-new); margin-top:0">Nuevo Pedido</h2>
             
-            <div style="display: flex; gap: 10px;" class="flex-mobile">
-                <div style="flex:1"><label>Cliente:</label><input type="text" id="cliente-nombre"></div>
-                <div style="flex:1"><label>Entrega:</label><input type="date" id="fecha-entrega"></div>
+            <div style="display:flex; gap:10px">
+                <div style="flex:1"><label>Cliente</label><input type="text" id="cliente-nombre"></div>
+                <div style="flex:1"><label>Entrega</label><input type="date" id="fecha-entrega"></div>
             </div>
 
-            <div style="background: #ede7f6; padding: 10px; border-radius: 10px; margin-bottom: 10px; display: flex; align-items: center; gap: 10px;">
-                <input type="checkbox" id="check-sena" style="width: 20px; height: 20px; margin: 0;">
-                <span style="color: #5e35b1; font-weight:bold;">¿Pagó Seña (50%)?</span>
+            <div class="sena-container">
+                <label style="color:#3f51b5; margin-bottom:5px">Dinero Abonado (Seña o Total):</label>
+                <div style="display:flex; gap:10px; align-items:center">
+                    <span style="font-weight:bold; color:#555">$</span>
+                    <input type="number" id="monto-abonado" value="0" style="margin:0; font-weight:bold; color:#3f51b5">
+                </div>
+                <small style="color:#666">Si es 0 es impago. Si es igual al total es pagado.</small>
             </div>
 
-            <div style="background:#fce4ec; padding:10px; border-radius:10px; margin-bottom: 15px; border: 1px solid #f8bbd0;">
-                <label style="font-weight:bold; color:#c2185b;">Productos:</label>
+            <div style="background:#fce4ec; padding:15px; border-radius:10px; margin-bottom:15px; border:1px solid #f8bbd0">
+                <label style="color:#880e4f">Productos:</label>
                 <select id="select-catalogo" onchange="cargarDesdeCatalogo()">
                     <option value="">-- Cargar Catálogo --</option>
                 </select>
-                
-                <div style="display:flex; gap:5px;">
-                    <input type="number" id="item-qty" value="1" style="width:60px" placeholder="Cant">
+                <div style="display:flex; gap:5px">
+                    <input type="number" id="item-qty" value="1" style="width:60px; text-align:center">
                     <input type="text" id="item-desc" placeholder="Producto" style="flex:1">
-                    <input type="number" id="item-price" placeholder="$" style="width:80px">
+                    <input type="number" id="item-price" placeholder="$" style="width:90px">
                 </div>
-                <textarea id="item-details" placeholder="Detalles específicos DE ESTE producto..." rows="2" style="background:white"></textarea>
-                <button class="btn btn-primary" style="width:100%; border-radius:10px" onclick="agregarItem()">⬇️ Agregar</button>
+                <textarea id="item-details" placeholder="Detalles (Color, Nombre, Temática...)" rows="1" style="background:white"></textarea>
+                <button class="btn btn-primary" style="width:100%; border-radius:8px; font-size:0.9em; background:#d81b60" onclick="agregarItem()">⬇️ Agregar</button>
             </div>
             
             <div id="lista-items-temp" style="margin-bottom:15px"></div>
             
-            <label style="font-weight:bold;">Notas Generales:</label>
-            <textarea id="pedido-notas" placeholder="Ej: Envolver para regalo..." rows="1"></textarea>
+            <label>Notas Internas:</label>
+            <textarea id="pedido-notas" placeholder="Ej: Avisar antes de entregar..." rows="2"></textarea>
             
-            <h3 style="text-align:right; margin:10px 0; color:var(--primary)">Total: $<span id="total-temp">0.00</span></h3>
-            <button class="btn btn-primary" style="width:100%; padding: 12px;" onclick="guardarPedido()">💾 GUARDAR</button>
+            <h3 style="text-align:right; color:var(--btn-new); font-size:1.3em; margin:10px 0">Total: <span id="total-temp">$0</span></h3>
+            <button class="btn btn-primary" style="width:100%; padding:10px; font-size:1.1em" onclick="guardarPedido()">💾 Guardar</button>
         </div>
     </div>
 
     <div id="modal-catalogo" class="modal-overlay">
-        <div class="modal-content">
+        <div class="modal-content" style="max-width:550px">
             <button class="close-modal" onclick="cerrarModal('modal-catalogo')">✕</button>
-            <h2>📚 Catálogo</h2>
+            <h2 style="text-align:center; color:var(--btn-cat)">📚 Catálogo de Productos</h2>
             
-            <div style="background: #f3e5f5; padding: 10px; border-radius: 10px; margin-bottom: 15px;">
+            <div style="background:#e8eaf6; padding:15px; border-radius:10px; margin-bottom:15px; border:1px solid #c5cae9">
                 <input type="hidden" id="cat-index">
-                <input type="text" id="cat-nombre" placeholder="Nombre Producto">
-                <input type="number" id="cat-precio" placeholder="$ Precio">
-                <textarea id="cat-detalles" rows="3" placeholder="Detalles guardados (medidas, materiales)..." style="background:white"></textarea>
-                <button class="btn btn-cat" style="width:100%" onclick="guardarCatalogo()">💾 Guardar en Catálogo</button>
+                <div style="display:flex; gap:5px; margin-bottom:10px">
+                    <div style="flex:2">
+                        <label style="color:#3949ab; font-size:0.8em">Nombre</label>
+                        <input type="text" id="cat-nombre" placeholder="Ej: Kit Imprimible" style="margin:0">
+                    </div>
+                    <div style="flex:1">
+                        <label style="color:#3949ab; font-size:0.8em">Precio</label>
+                        <input type="number" id="cat-precio" placeholder="$" style="margin:0">
+                    </div>
+                </div>
+                
+                <label style="color:#3949ab; font-size:0.8em">Categoría (Opcional)</label>
+                <input type="text" id="cat-categoria" placeholder="Ej: Papelería, Deco..." list="cat-list" style="margin-bottom:10px">
+                <datalist id="cat-list"><option value="Papelería"><option value="Deco"><option value="Candy Bar"></datalist>
+
+                <label style="color:#3949ab; font-size:0.8em">Detalles / Descripción</label>
+                <textarea id="cat-detalles" placeholder="Detalles que siempre se repiten..." rows="2" style="background:white; margin-bottom:10px"></textarea>
+                
+                <div style="display:flex; gap:10px">
+                    <button class="btn btn-cat" style="width:100%" onclick="guardarCatalogo()" id="btn-cat-save">💾 Guardar</button>
+                    <button class="btn" style="background:#9fa8da; color:white; display:none" onclick="limpiarCatalogoForm()" id="btn-cat-cancel">Cancelar</button>
+                </div>
             </div>
 
-            <div id="list-catalogo" style="max-height: 300px; overflow-y: auto;"></div>
+            <input type="text" class="cat-search-bar" id="cat-search" placeholder="🔍 Buscar producto..." onkeyup="filtrarCatalogo()">
+
+            <div id="list-catalogo" style="max-height:350px; overflow-y:auto; padding-right:5px"></div>
         </div>
     </div>
 
     <div id="modal-reporte" class="modal-overlay">
-        <div class="modal-content" style="max-width: 900px;">
+        <div class="modal-content">
             <button class="close-modal" onclick="cerrarModal('modal-reporte')">✕</button>
-            <h2>📊 Listado Maestro</h2>
+            <h2 style="text-align:center; color:var(--btn-rep)">📊 Historial y Finanzas</h2>
             
-            <div class="report-wrapper">
+            <div class="dashboard-header">
+                <div class="stat-box ganancia">
+                    <h4>💵 Dinero en Caja</h4>
+                    <div class="num" id="stat-caja">$0</div>
+                    <small style="font-size:0.7em">Lo cobrado real</small>
+                </div>
+                <div class="stat-box pendiente">
+                    <h4>⚠️ Por Cobrar</h4>
+                    <div class="num" id="stat-pendiente">$0</div>
+                    <small style="font-size:0.7em">Saldo pendiente</small>
+                </div>
+                <div class="stat-box">
+                    <h4>📈 Total Vendido</h4>
+                    <div class="num" id="stat-total">$0</div>
+                </div>
+                <div class="stat-box">
+                    <h4>📦 Pedidos</h4>
+                    <div class="num" id="stat-cant">0</div>
+                </div>
+            </div>
+
+            <h3 style="margin-bottom:10px; color:#555">Lista de Pedidos</h3>
+            <div class="table-container">
                 <table class="report-table">
-                    <thead><tr><th>Fecha</th><th>Cliente</th><th>Est.</th><th>$$</th><th>Total</th><th>Ver</th></tr></thead>
+                    <thead><tr><th>Fecha</th><th>Cliente</th><th>Total</th><th>Abonado</th><th>Estado</th><th>Detalle</th></tr></thead>
                     <tbody id="rep-body"></tbody>
                 </table>
             </div>
             
-            <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
-                 <button class="btn btn-report" style="flex:1" onclick="descargarReporte()">📸 Descargar</button>
-                 <button class="btn" style="background:#e53935; color:white; flex:1" onclick="borrarHistorialEntregado()">🗑️ Limpiar Entregados</button>
+            <div style="margin-top:20px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap">
+                <button class="btn btn-report" onclick="descargarReporte()">📸 Bajar Imagen</button>
+                <button class="btn btn-excel" onclick="exportarExcel()">📥 Bajar Excel (.csv)</button>
+                <button class="btn" style="background:#e53935; color:white;" onclick="borrarHistorialEntregado()">🗑️ Limpiar Entregados</button>
             </div>
         </div>
     </div>
@@ -265,14 +305,14 @@
         <div class="modal-content" style="max-width:400px">
             <button class="close-modal" onclick="cerrarModal('modal-ticket')">✕</button>
             <div id="area-ticket" class="ticket-preview">
-                <h3 style="text-align:center; color:var(--primary); margin:0 0 10px 0;">ORDEN DE PEDIDO</h3>
-                <div style="text-align:center; font-size:0.9em; margin-bottom:10px">Fecha: <span id="tick-emision"></span></div>
-                <p><strong>Cliente:</strong> <span id="tick-cliente"></span></p>
-                <div id="tick-items" style="border-top:2px dashed #ce93d8; padding-top:10px; margin-top:10px"></div>
-                <div style="border-top:2px dashed #ce93d8; margin-top:10px; padding-top:10px">
-                    <div style="display:flex; justify-content:space-between"><span>Subtotal:</span> <span id="tick-subtotal"></span></div>
-                    <div style="display:flex; justify-content:space-between; color:#7e57c2" id="row-sena"><span>Seña:</span> <span>-$<span id="tick-sena"></span></span></div>
-                    <h3 style="text-align:right; color:var(--primary); margin-top:10px">TOTAL: $<span id="tick-final"></span></h3>
+                <h3 style="text-align:center; color:var(--btn-new); margin:0">ORDEN DE PEDIDO</h3>
+                <p style="text-align:center; color:#666; font-size:0.9em; margin-bottom:15px">Fecha: <span id="tick-emision"></span></p>
+                <p style="font-size:1.1em"><strong>Cliente:</strong> <span id="tick-cliente"></span></p>
+                <div id="tick-items" style="border-top:1px dashed #ccc; padding-top:10px"></div>
+                <div style="margin-top:15px; background:#f3e5f5; padding:10px; border-radius:10px">
+                    <div class="ticket-row"><span>Total:</span> <strong id="tick-subtotal"></strong></div>
+                    <div class="ticket-row" style="color:#2e7d32"><span>Abonado:</span> <span>- <span id="tick-abonado"></span></span></div>
+                    <div class="ticket-total" style="color:#f44336; border-top:1px solid #ccc; margin-top:5px; padding-top:5px">RESTA: <span id="tick-resta"></span></div>
                 </div>
             </div>
             <button class="btn btn-primary" style="width:100%" onclick="descargarTicket()">📸 Descargar Ticket</button>
@@ -280,9 +320,14 @@
     </div>
 
 <script>
-    // Lógica igual a V13, solo ajustes de layout
-    let pedidos = JSON.parse(localStorage.getItem('pedidosV14')) || [];
-    let catalogo = JSON.parse(localStorage.getItem('catalogoV14')) || [];
+    function formatMoney(amount) {
+        if (!amount || isNaN(amount)) return '$0';
+        return '$' + Math.round(amount).toLocaleString('es-AR');
+    }
+
+    // USAMOS V24 para asegurar limpieza
+    let pedidos = JSON.parse(localStorage.getItem('pedidosV24')) || [];
+    let catalogo = JSON.parse(localStorage.getItem('catalogoV24')) || [];
     let editId = null; 
     let tempItems = [];
 
@@ -291,100 +336,116 @@
     function initBoard() {
         renderBoard();
         ['pendiente', 'proceso', 'listo'].forEach(colId => {
-            new Sortable(document.getElementById(colId), {
-                group: 'tablero', animation: 150, delay: 100, delayOnTouchOnly: true,
-                onEnd: (evt) => actualizarEstadoArrastre(parseInt(evt.item.dataset.id), evt.to.id)
-            });
+            const el = document.getElementById(colId);
+            if(el) {
+                new Sortable(el, {
+                    group: 'tablero', animation: 150, delay: 100, delayOnTouchOnly: true,
+                    onEnd: (evt) => {
+                        const id = parseInt(evt.item.dataset.id);
+                        const idx = pedidos.findIndex(p => p.id === id);
+                        if(idx !== -1) { pedidos[idx].estado = evt.to.id; save(); actualizarFinanzas(); }
+                    }
+                });
+            }
         });
-    }
-
-    function actualizarEstadoArrastre(id, nuevoEstado) {
-        const idx = pedidos.findIndex(p => p.id === id);
-        if(idx !== -1) { pedidos[idx].estado = nuevoEstado; save(); renderBoard(); }
     }
 
     function renderBoard() {
         ['pendiente', 'proceso', 'listo'].forEach(id => document.getElementById(id).innerHTML = '');
-        
         const sorted = [...pedidos].sort((a,b) => (new Date(a.entrega || '9999-12-31') - new Date(b.entrega || '9999-12-31')));
 
         sorted.forEach(p => {
             if(p.estado === 'entregado') return;
 
             const total = p.items.reduce((acc, i) => acc + (i.price * i.qty), 0);
+            const abonado = p.montoAbonado || 0;
             
-            let timeHtml = '';
-            let urgClass = 'urg-ok';
+            let timeHtml = ''; let urgClass = 'urg-ok';
             if(p.entrega) {
                 const dias = Math.ceil((new Date(p.entrega) - new Date().setHours(0,0,0,0)) / 86400000);
-                let bg = 'bg-time-ok'; let txt = `${dias}d`;
-                if(dias < 0) { bg='bg-time-late'; urgClass='urg-late'; txt=`-${Math.abs(dias)}d`; }
-                else if(dias <= 2) { bg='bg-time-warn'; urgClass='urg-soon'; }
+                let bg = 'bg-ok'; let txt = `${dias}d`;
+                if(dias < 0) { bg='bg-late'; urgClass='urg-late'; txt=`Vencido`; }
+                else if(dias <= 2) { bg='bg-warn'; urgClass='urg-soon'; }
                 timeHtml = `<span class="badge ${bg}">📅 ${txt}</span>`;
             }
 
-            let senaHtml = p.pagadoSena ? `<span class="badge bg-deposit">Seña</span>` : '';
+            let payHtml = '';
+            if(abonado >= total) payHtml = `<span class="badge bg-paid">🟢 Pagado</span>`;
+            else if(abonado > 0) payHtml = `<span class="badge bg-dep">🟣 Seña: ${formatMoney(abonado)}</span>`;
 
             let itemsHtml = p.items.map(i => {
-                let det = i.details ? `<br><span style="font-size:0.85em; color:#888; font-style:italic">↳ ${i.details}</span>` : '';
-                return `<div style="margin-bottom:3px">• <b>${i.qty}</b> ${i.desc}${det}</div>`;
+                let det = i.details ? `<div style="font-size:0.85em; color:#888; margin-left:10px;">↳ ${i.details}</div>` : '';
+                return `<div style="margin-bottom:3px; display:flex; gap:5px"><span>• <b>${i.qty}</b> ${i.desc}</span></div>${det}`;
             }).join('');
             
-            let notesHtml = p.notas ? `<div class="card-notes">📝 ${p.notas}</div>` : '';
-
             const card = document.createElement('div');
             card.className = `card ${urgClass}`;
             card.dataset.id = p.id;
             card.innerHTML = `
-                <div class="card-header"><span class="client-name">${p.cliente}</span><span class="price-tag">$${total}</span></div>
-                <div class="badges-row">${timeHtml} ${senaHtml}</div>
+                <div class="card-header"><span class="client-name">${p.cliente}</span><span class="price-tag">${formatMoney(total)}</span></div>
+                <div class="badges-row">${timeHtml} ${payHtml}</div>
                 <div class="card-items">${itemsHtml}</div>
-                ${notesHtml}
+                ${p.notas ? `<div class="card-notes">📌 ${p.notas}</div>` : ''}
                 <div class="card-actions">
-                    <div>
+                    <div style="display:flex; gap:5px">
                         <button class="btn-icon" onclick="verTicket(${p.id})">👁️</button>
                         <button class="btn-icon" onclick="editarPedido(${p.id})">✏️</button>
                         <button class="btn-icon" style="color:#e53935" onclick="borrarPedido(${p.id})">🗑️</button>
                     </div>
-                    <button class="btn-deliver" onclick="marcarEntregado(${p.id})">💰 OK</button>
+                    <button class="btn-entregar" onclick="marcarEntregado(${p.id})">✅ Entregado</button>
                 </div>`;
-            document.getElementById(p.estado)?.appendChild(card);
+            document.getElementById(p.estado).appendChild(card);
         });
     }
 
-    // Funciones
-    function save() { localStorage.setItem('pedidosV14', JSON.stringify(pedidos)); }
-    
+    function actualizarFinanzas() {
+        let dineroCobrado = 0; let dineroPendiente = 0; let ventasTotales = 0;
+        pedidos.forEach(p => {
+            const total = p.items.reduce((acc, i) => acc + (i.price * i.qty), 0);
+            const abonado = p.montoAbonado || 0;
+            ventasTotales += total;
+            dineroCobrado += abonado;
+            if(p.estado === 'entregado') dineroCobrado += (total - abonado);
+            else dineroPendiente += (total - abonado);
+        });
+        document.getElementById('stat-caja').innerText = formatMoney(dineroCobrado);
+        document.getElementById('stat-pendiente').innerText = formatMoney(dineroPendiente);
+        document.getElementById('stat-total').innerText = formatMoney(ventasTotales);
+        document.getElementById('stat-cant').innerText = pedidos.length;
+        
+        const tbody = document.getElementById('rep-body'); tbody.innerHTML = '';
+        [...pedidos].reverse().forEach(p => {
+            const total = p.items.reduce((acc, i) => acc + (i.price * i.qty), 0);
+            const abonado = p.montoAbonado || 0;
+            let st = p.estado === 'entregado' ? '✅ Entregado' : '⏳ En curso';
+            let rowColor = p.estado === 'entregado' ? '#e8f5e9' : 'white';
+            tbody.innerHTML += `<tr style="background:${rowColor}"><td>${p.creado}</td><td>${p.cliente}</td><td>${formatMoney(total)}</td><td>${formatMoney(abonado)}</td><td>${st}</td><td><button onclick="verTicket(${p.id})">👁️</button></td></tr>`;
+        });
+    }
+
+    function save() { localStorage.setItem('pedidosV24', JSON.stringify(pedidos)); }
     function guardarPedido() {
         const cliente = document.getElementById('cliente-nombre').value;
         const entrega = document.getElementById('fecha-entrega').value;
         const notas = document.getElementById('pedido-notas').value;
-        const tieneSena = document.getElementById('check-sena').checked;
-
+        const abonado = parseFloat(document.getElementById('monto-abonado').value) || 0;
         if(!cliente || tempItems.length === 0) return alert("Falta cliente o productos");
-
         const data = {
-            id: editId || Date.now(),
-            cliente, entrega, notas, pagadoSena: tieneSena,
+            id: editId || Date.now(), cliente, entrega, notas, montoAbonado: abonado,
             creado: editId ? pedidos.find(p=>p.id===editId).creado : new Date().toLocaleDateString(),
             items: tempItems,
             estado: editId ? pedidos.find(p=>p.id===editId).estado : 'pendiente'
         };
-
-        if(editId) { pedidos[pedidos.findIndex(p=>p.id===editId)] = data; } 
-        else { pedidos.push(data); }
-        
+        if(editId) pedidos[pedidos.findIndex(p=>p.id===editId)] = data; else pedidos.push(data);
         save(); cerrarModal('modal-editar'); renderBoard();
     }
 
     function editarPedido(id) {
-        editId = id;
-        const p = pedidos.find(x => x.id === id);
-        document.getElementById('titulo-modal').innerText = "Editar";
+        editId = id; const p = pedidos.find(x => x.id === id);
         document.getElementById('cliente-nombre').value = p.cliente;
         document.getElementById('fecha-entrega').value = p.entrega;
         document.getElementById('pedido-notas').value = p.notas || '';
-        document.getElementById('check-sena').checked = p.pagadoSena || false;
+        document.getElementById('monto-abonado').value = p.montoAbonado || 0;
         tempItems = JSON.parse(JSON.stringify(p.items));
         renderTempItems(); actualizarSelectCatalogo();
         document.getElementById('modal-editar').style.display = 'flex';
@@ -394,66 +455,85 @@
         const desc = document.getElementById('item-desc').value;
         const price = parseFloat(document.getElementById('item-price').value);
         const qty = parseInt(document.getElementById('item-qty').value);
-        const details = document.getElementById('item-details').value; 
-        
+        const det = document.getElementById('item-details').value;
         if(!desc || isNaN(price)) return;
-        
-        tempItems.push({ desc, price, qty, details });
+        tempItems.push({ desc, price, qty, details: det });
         renderTempItems();
-        
-        document.getElementById('item-desc').value = '';
-        document.getElementById('item-price').value = '';
-        document.getElementById('item-details').value = '';
-        document.getElementById('select-catalogo').value = "";
+        document.getElementById('item-desc').value=''; document.getElementById('item-price').value='';
+        document.getElementById('item-details').value=''; document.getElementById('select-catalogo').value='';
     }
 
     function renderTempItems() {
-        const div = document.getElementById('lista-items-temp'); div.innerHTML = '';
+        const div = document.getElementById('lista-items-temp'); div.innerHTML='';
         let total = 0;
         tempItems.forEach((i, idx) => {
-            total += (i.price * i.qty);
-            div.innerHTML += `<div style="display:flex; justify-content:space-between; border-bottom:1px solid #e1bee7; padding:8px; font-size:0.9em"><span><b>${i.qty}</b> ${i.desc}</span><span>$${i.price*i.qty} <b style="color:#e53935; cursor:pointer;" onclick="tempItems.splice(${idx},1); renderTempItems()">✕</b></span></div>`;
+            total += i.price * i.qty;
+            div.innerHTML += `<div style="display:flex; justify-content:space-between; border-bottom:1px solid #e1bee7; padding:8px;"><span><b>${i.qty}</b> ${i.desc}</span><span>${formatMoney(i.price*i.qty)} <b style="color:#e53935; cursor:pointer;" onclick="tempItems.splice(${idx},1); renderTempItems()">✕</b></span></div>`;
         });
-        document.getElementById('total-temp').innerText = total;
+        document.getElementById('total-temp').innerText = formatMoney(total);
     }
 
+    // --- CATÁLOGO ---
     function guardarCatalogo() {
         const nombre = document.getElementById('cat-nombre').value;
         const precio = parseFloat(document.getElementById('cat-precio').value);
-        const detalles = document.getElementById('cat-detalles').value;
+        const det = document.getElementById('cat-detalles').value;
+        const cat = document.getElementById('cat-categoria').value;
         const idx = document.getElementById('cat-index').value;
-
         if(!nombre || isNaN(precio)) return;
-
-        const prod = { nombre, precio, detalles };
-        if(idx !== "") catalogo[idx] = prod; 
-        else catalogo.push(prod);
-        
-        localStorage.setItem('catalogoV14', JSON.stringify(catalogo));
-        renderCatalogoList();
-        
-        document.getElementById('cat-nombre').value = '';
-        document.getElementById('cat-precio').value = '';
-        document.getElementById('cat-detalles').value = '';
-        document.getElementById('cat-index').value = '';
+        const prod = { nombre, precio, detalles: det, categoria: cat };
+        if(idx !== "") catalogo[idx] = prod; else catalogo.push(prod);
+        localStorage.setItem('catalogoV24', JSON.stringify(catalogo));
+        renderCatalogoList(); limpiarCatalogoForm();
     }
 
-    function renderCatalogoList() {
-        const div = document.getElementById('list-catalogo'); div.innerHTML = '';
-        catalogo.forEach((c, i) => {
+    function renderCatalogoList(lista = catalogo) {
+        const div = document.getElementById('list-catalogo'); div.innerHTML='';
+        lista.sort((a,b) => a.nombre.localeCompare(b.nombre));
+        lista.forEach((c, i) => {
+            const originalIndex = catalogo.indexOf(c);
+            const tag = c.categoria ? `<span class="cat-tag">${c.categoria}</span>` : '';
             div.innerHTML += `
-                <div style="background:#fff; padding:8px; border-radius:8px; margin-bottom:5px; border:1px solid #ddd; display:flex; justify-content:space-between;">
-                    <div><strong>${c.nombre}</strong> <span style="color:var(--primary)">$${c.precio}</span><div style="font-size:0.8em; color:#666">${c.detalles || ''}</div></div>
-                    <div><button class="btn-icon" onclick="editarCatalogo(${i})">✏️</button><button class="btn-icon" style="color:red" onclick="catalogo.splice(${i},1); localStorage.setItem('catalogoV14', JSON.stringify(catalogo)); renderCatalogoList()">✕</button></div>
-                </div>`;
+            <div class="cat-item-card">
+                <div class="cat-top">
+                    <div class="cat-title">${c.nombre} ${tag}</div>
+                    <div class="cat-price">${formatMoney(c.precio)}</div>
+                </div>
+                <div class="cat-desc-view">${c.detalles || 'Sin detalles'}</div>
+                <div class="cat-actions-row">
+                    <button class="btn-icon" onclick="editarCat(${originalIndex})">✏️</button>
+                    <button class="btn-icon" style="color:#e53935" onclick="borrarCat(${originalIndex})">🗑️</button>
+                </div>
+            </div>`;
         });
     }
 
-    function editarCatalogo(i) {
+    function editarCat(i) {
         document.getElementById('cat-nombre').value = catalogo[i].nombre;
         document.getElementById('cat-precio').value = catalogo[i].precio;
         document.getElementById('cat-detalles').value = catalogo[i].detalles || '';
+        document.getElementById('cat-categoria').value = catalogo[i].categoria || '';
         document.getElementById('cat-index').value = i;
+        document.getElementById('btn-cat-save').innerText = '🔄 Actualizar';
+        document.getElementById('btn-cat-cancel').style.display='block';
+    }
+    
+    function borrarCat(i) { 
+        if(confirm('¿Borrar?')) { catalogo.splice(i,1); localStorage.setItem('catalogoV24', JSON.stringify(catalogo)); renderCatalogoList(); } 
+    }
+    
+    function limpiarCatalogoForm() {
+        document.getElementById('cat-nombre').value=''; document.getElementById('cat-precio').value='';
+        document.getElementById('cat-detalles').value=''; document.getElementById('cat-categoria').value='';
+        document.getElementById('cat-index').value='';
+        document.getElementById('btn-cat-save').innerText='💾 Guardar';
+        document.getElementById('btn-cat-cancel').style.display='none';
+    }
+
+    function filtrarCatalogo() {
+        const txt = document.getElementById('cat-search').value.toLowerCase();
+        const filtrados = catalogo.filter(c => c.nombre.toLowerCase().includes(txt) || (c.categoria && c.categoria.toLowerCase().includes(txt)));
+        renderCatalogoList(filtrados);
     }
 
     function cargarDesdeCatalogo() {
@@ -467,19 +547,11 @@
     
     function actualizarSelectCatalogo() {
         const s = document.getElementById('select-catalogo'); s.innerHTML = '<option value="">-- Cargar --</option>';
+        catalogo.sort((a,b) => a.nombre.localeCompare(b.nombre));
         catalogo.forEach((c, i) => s.innerHTML += `<option value="${i}">${c.nombre}</option>`);
     }
 
-    function abrirReporte() {
-        const tbody = document.getElementById('rep-body'); tbody.innerHTML = '';
-        [...pedidos].reverse().forEach(p => {
-            const total = p.items.reduce((a,b)=>a+(b.price*b.qty),0);
-            let st = p.estado === 'pendiente' ? '⏳' : p.estado === 'proceso' ? '🎨' : p.estado === 'listo' ? '✅' : '📦';
-            let pago = p.pagadoSena ? 'Seña' : 'Total';
-            tbody.innerHTML += `<tr><td>${p.creado}</td><td>${p.cliente}</td><td>${st}</td><td>${pago}</td><td>$${total}</td><td><button class="btn-icon" onclick="verTicket(${p.id})">👁️</button></td></tr>`;
-        });
-        document.getElementById('modal-reporte').style.display = 'flex';
-    }
+    function abrirReporte() { actualizarFinanzas(); document.getElementById('modal-reporte').style.display='flex'; }
 
     function verTicket(id) {
         const p = pedidos.find(x => x.id === id);
@@ -490,32 +562,77 @@
         p.items.forEach(i => {
             total += i.price * i.qty;
             let det = i.details ? `<br><small style="color:#666">${i.details}</small>` : '';
-            div.innerHTML += `<div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:0.9em"><span>${i.qty} x ${i.desc}${det}</span><span>$${i.price*i.qty}</span></div>`;
+            div.innerHTML += `<div class="ticket-row"><span>${i.qty} x ${i.desc}${det}</span><span>${formatMoney(i.price*i.qty)}</span></div>`;
         });
-        const sena = p.pagadoSena ? total/2 : 0;
-        document.getElementById('tick-subtotal').innerText = total;
-        document.getElementById('tick-sena').innerText = sena;
-        document.getElementById('row-sena').style.display = p.pagadoSena ? 'flex' : 'none';
-        document.getElementById('tick-final').innerText = total - sena;
+        const abonado = p.montoAbonado || 0;
+        document.getElementById('tick-subtotal').innerText = formatMoney(total);
+        document.getElementById('tick-abonado').innerText = formatMoney(abonado);
+        document.getElementById('tick-resta').innerText = formatMoney(total - abonado);
         document.getElementById('modal-ticket').style.display='flex';
     }
 
-    function borrarPedido(id) { if(confirm("¿Eliminar?")) { pedidos = pedidos.filter(p => p.id !== id); save(); renderBoard(); } }
-    function marcarEntregado(id) { if(confirm("¿Entregado?")) { pedidos.find(p => p.id === id).estado = 'entregado'; save(); renderBoard(); } }
-    function borrarHistorialEntregado() { if(confirm("¿Borrar entregados?")) { pedidos = pedidos.filter(p => p.estado !== 'entregado'); save(); abrirReporte(); } }
-    
-    function abrirModalEditar(id) { 
-        editId = id; document.getElementById('titulo-modal').innerText = id ? 'Editar' : 'Nuevo'; 
-        tempItems = []; document.getElementById('cliente-nombre').value=''; document.getElementById('fecha-entrega').value=''; 
-        document.getElementById('pedido-notas').value=''; document.getElementById('check-sena').checked=false;
+    // --- FUNCION DE EXCEL CORREGIDA ---
+    function exportarExcel() {
+        // BOM + Separador punto y coma para Excel
+        let csv = "\uFEFF"; 
+        csv += "Fecha;Cliente;Estado;Productos;Total;Abonado;Resta\n";
+        pedidos.forEach(p => {
+            const total = p.items.reduce((acc, i) => acc + (i.price * i.qty), 0);
+            const abonado = p.montoAbonado || 0;
+            const resta = total - abonado;
+            // Reemplazar punto y coma por coma en los textos para no romper la columna
+            const items = p.items.map(i => `${i.qty}x ${i.desc}`).join(" | ").replace(/;/g, ",");
+            const cliente = p.cliente.replace(/;/g, ",");
+            
+            csv += `${p.creado};"${cliente}";${p.estado};"${items}";${total};${abonado};${resta}\n`;
+        });
+        
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "reporte_ventas.csv";
+        link.click();
+    }
+
+    // UTILS
+    function abrirModalEditar(id) {
+        editId = id; tempItems = [];
+        document.getElementById('cliente-nombre').value=''; document.getElementById('fecha-entrega').value='';
+        document.getElementById('pedido-notas').value=''; document.getElementById('monto-abonado').value=0;
         document.getElementById('item-details').value=''; actualizarSelectCatalogo();
         if(!id) renderTempItems(); else editarPedido(id);
-        document.getElementById('modal-editar').style.display = 'flex'; 
+        document.getElementById('modal-editar').style.display='flex';
     }
-    function abrirModalCatalogo() { renderCatalogoList(); document.getElementById('cat-index').value=''; document.getElementById('cat-nombre').value=''; document.getElementById('cat-precio').value=''; document.getElementById('cat-detalles').value=''; document.getElementById('modal-catalogo').style.display = 'flex'; }
-    function cerrarModal(id) { document.getElementById(id).style.display = 'none'; }
-    function descargarTicket() { html2canvas(document.getElementById('area-ticket')).then(c=>{const a=document.createElement('a');a.download='Ticket.png';a.href=c.toDataURL();a.click()}); }
-    function descargarReporte() { html2canvas(document.querySelector('.report-wrapper')).then(c=>{const a=document.createElement('a');a.download='Reporte.png';a.href=c.toDataURL();a.click()}); }
+    function abrirModalCatalogo() { 
+        limpiarCatalogoForm(); renderCatalogoList(); 
+        document.getElementById('modal-catalogo').style.display='flex'; 
+    }
+    function cerrarModal(id) { document.getElementById(id).style.display='none'; }
+    function borrarPedido(id) { if(confirm("¿Borrar?")) { pedidos = pedidos.filter(p=>p.id!==id); save(); renderBoard(); } }
+    
+    function marcarEntregado(id) { 
+        if(confirm("¿Pedido Entregado? Se marcará como pagado total.")) { 
+            const idx = pedidos.findIndex(p=>p.id===id);
+            const total = pedidos[idx].items.reduce((acc, i) => acc + (i.price * i.qty), 0);
+            pedidos[idx].montoAbonado = total;
+            pedidos[idx].estado='entregado'; 
+            save(); renderBoard(); 
+        } 
+    }
+    
+    function borrarHistorialEntregado() { if(confirm("¿Limpiar historial?")) { pedidos = pedidos.filter(p=>p.estado!=='entregado'); save(); abrirReporte(); } }
+    function descargarTicket() { 
+        const area = document.getElementById('area-ticket');
+        area.style.background = "white"; 
+        html2canvas(area, { scale: 2 }).then(c => {
+            const a = document.createElement('a');
+            a.download = 'Ticket.png';
+            a.href = c.toDataURL();
+            a.click();
+        }); 
+    }
+    function descargarReporte() { html2canvas(document.querySelector('.table-container')).then(c=>{const a=document.createElement('a');a.download='Reporte.png';a.href=c.toDataURL();a.click()}); }
+
 </script>
 </body>
 </html>
